@@ -14,10 +14,10 @@ npm run build
 Run from source:
 
 ```bash
-/path/to/pi-mono/pi-test.sh
+/path/to/pi-mono/oi-test.sh
 ```
 
-The script can be run from any directory. Pi keeps the caller's current working directory.
+The script can be run from any directory. Oi keeps the caller's current working directory.
 
 ## Forking / Rebranding
 
@@ -26,13 +26,13 @@ Configure via `package.json`:
 ```json
 {
   "piConfig": {
-    "name": "pi",
-    "configDir": ".pi"
+    "name": "oi",
+    "configDir": ".oi"
   }
 }
 ```
 
-Change `name`, `configDir`, and `bin` field for your fork. Affects CLI banner, config paths, and environment variable names.
+The fork uses `oi` for the CLI banner and command, `.oi` for configuration, and `OI_*` for generated environment-variable names. Upstream package identifiers remain unchanged for compatibility.
 
 ## Path Resolution
 
@@ -48,7 +48,7 @@ Never use `__dirname` directly for package assets.
 
 ## Debug Command
 
-`/debug` (hidden) writes to `~/.pi/agent/pi-debug.log`:
+`/debug` (hidden) writes to `~/.oi/agent/oi-debug.log`:
 - Rendered TUI lines with ANSI codes
 - Last messages sent to the LLM
 

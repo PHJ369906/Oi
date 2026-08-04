@@ -1,20 +1,20 @@
 # Environment Variables
 
-Pi uses environment variables in three ways:
+Oi uses environment variables in three ways:
 
-- Variables such as `PI_OFFLINE` configure the Pi process.
-- Pi sets `PI_CODING_AGENT` so child processes can detect that they run inside Pi.
+- Variables such as `PI_OFFLINE` configure the Oi process. These upstream-compatible names remain supported.
+- Oi sets `OI_CODING_AGENT` and the legacy `PI_CODING_AGENT` marker so child processes can detect that they run inside Oi.
 - Commands run by the LLM-callable bash tool receive `PI_*` variables describing the current session.
 
 Provider API-key variables are documented separately in [Providers](providers.md#environment-variables-or-auth-file).
 
 ## Process Marker
 
-The CLI and RPC entry points set `PI_CODING_AGENT=true`. Child processes inherit it and can use it to detect that they run inside Pi. It is not session-specific and is not set automatically when Pi is embedded through the SDK.
+The CLI and RPC entry points set both `OI_CODING_AGENT=true` and `PI_CODING_AGENT=true`. Child processes inherit them and can use either marker to detect that they run inside Oi. They are not session-specific and are not set automatically when Oi is embedded through the SDK.
 
 ## Bash Tool Session Environment
 
-Commands run by the bash tool receive the current Pi session state:
+Commands run by the bash tool receive the current Oi session state through the upstream-compatible `PI_*` variables:
 
 | Variable | Description |
 |----------|-------------|
@@ -24,7 +24,7 @@ Commands run by the bash tool receive the current Pi session state:
 | `PI_MODEL` | Currently selected model ID |
 | `PI_REASONING_LEVEL` | Current effective reasoning level: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, or `max` |
 
-The values are resolved when each command starts. Switching models or changing the reasoning level therefore affects the next bash command without restarting Pi. `PI_PROVIDER` and `PI_MODEL` identify the selected Pi model, not a different upstream model that a router may choose internally.
+The values are resolved when each command starts. Switching models or changing the reasoning level therefore affects the next bash command without restarting Oi. `PI_PROVIDER` and `PI_MODEL` identify the selected Oi model, not a different upstream model that a router may choose internally.
 
 When asked which model or provider is running, inspect these variables instead of inferring the answer from the system prompt:
 
@@ -45,7 +45,7 @@ These variables are injected into the LLM-callable bash tool. They are not injec
 
 ### Custom Bash Tools
 
-Bash tools created with `createBashTool()` expose the session environment by default when registered with Pi. Injection happens before `spawnHook`, so a hook receives the variables in `ctx.env`:
+Bash tools created with `createBashTool()` expose the session environment by default when registered with Oi. Injection happens before `spawnHook`, so a hook receives the variables in `ctx.env`:
 
 ```typescript
 const bashTool = createBashTool(cwd, {
@@ -65,16 +65,17 @@ const bashTool = createBashTool(cwd, {
 });
 ```
 
-When disabled, Pi removes inherited values for these variables so nested Pi processes do not expose stale parent-session metadata.
+When disabled, Oi removes inherited values for these variables so nested Oi processes do not expose stale parent-session metadata.
 
-## Pi Process Configuration
+## Oi Process Configuration
 
-These variables are read by Pi itself:
+These variables are read by Oi itself:
 
 | Variable | Description |
 |----------|-------------|
-| `PI_CODING_AGENT_DIR` | Override the config directory; default is `~/.pi/agent` |
-| `PI_CODING_AGENT_SESSION_DIR` | Override session storage; overridden by `--session-dir` |
+| `OI_CODING_AGENT_DIR` | Override the config directory; default is `~/.oi/agent` |
+| `OI_CODING_AGENT_SESSION_DIR` | Override session storage; overridden by `--session-dir` |
+| `PI_CODING_AGENT_DIR`, `PI_CODING_AGENT_SESSION_DIR` | Legacy aliases retained for upstream compatibility; the `OI_*` value wins when both are set |
 | `PI_PACKAGE_DIR` | Override the package directory, useful for Nix/Guix store paths |
 | `PI_OFFLINE` | Disable startup network operations, including update checks, package updates, and install/update telemetry |
 | `PI_SKIP_VERSION_CHECK` | Disable the `pi.dev` latest-version request |

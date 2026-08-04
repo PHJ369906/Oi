@@ -1,5 +1,5 @@
 {
-	"name": "pi-monorepo",
+	"name": "oi-monorepo",
 	"private": true,
 	"type": "module",
 	"workspaces": [
